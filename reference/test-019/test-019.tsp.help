@@ -188,6 +188,11 @@ Options:
       Output the top-level plugin chain in Graphviz DOT format and exit. Plugin
       options are not included.
 
+  --drop-on-stalled-plugin
+      When a plugin is in a stalled state (for instance when waiting to
+      reconnect to an inaccessible peer), drop all packets reaching this plugin
+      instead of waiting for the stalled plugin to restart.
+
   --dtmb
       Assume that the transport stream is a DTMB one.
 

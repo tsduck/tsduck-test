@@ -43,6 +43,10 @@ Options:
   --help
       Display this help text.
 
+  -m
+  --multiple
+      When the receiver peer disconnects, wait for another one and continue.
+
   -n
   --null-packet-deletion
       Enable null packet deletion. The receiver needs to support this.
@@ -55,6 +59,9 @@ Options:
   --profile name
       Specify the RIST profile (main profile by default).
       The 'name' must be one of "advanced", "main", "simple".
+
+  --restart-delay milliseconds
+      With --multiple, wait the specified delay before restarting.
 
   --rs204
       Use 204-byte format for TS packets in UDP datagrams. Each TS packet is
