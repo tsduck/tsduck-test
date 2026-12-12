@@ -36,6 +36,9 @@ if $(tspath tsversion) --support rist; then
         -e '/rist:.*Received data packet .* but handshake is still pending /d' \
         "$OUTDIR/$SCRIPT.tsp.1.log" "$OUTDIR/$SCRIPT.tsp.2.log"
 
+    cleanup_rist_log $SCRIPT.tsp.1.log
+    cleanup_rist_log $SCRIPT.tsp.2.log
+
     test_text $SCRIPT.tsp.1.log
     test_bin $SCRIPT.2.bin
     test_text $SCRIPT.2.xml

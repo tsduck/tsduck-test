@@ -190,6 +190,9 @@ if $(tspath tsversion) --support rist; then
         -e '/rist:.*handshake is still pending /d' \
         "$OUTDIR/$SCRIPT.tsp.13s.log" "$OUTDIR/$SCRIPT.tsp.13r.log"
 
+    cleanup_rist_log $SCRIPT.tsp.13s.log
+    cleanup_rist_log $SCRIPT.tsp.13r.log
+
     test_text $SCRIPT.tsp.13s.log
     test_text $SCRIPT.tsp.13r.log
     test_bin $SCRIPT.13.ts

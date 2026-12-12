@@ -470,6 +470,12 @@ cleanup_srt_log() {
     sed -i -e '/\/SRT:/d' -e '/!W:SRT/d' -e '/:socket:/d' $(test_outputs "$1")
 }
 
+# Cleanup a log file from non-deterministic RIST logs.
+# Syntax: cleanup_rist_log test-XXX.log
+cleanup_rist_log() {
+    sed -i -e '/Warning: rist: .* path-MTU ceiling 0 -> 1500 bytes/d' $(test_outputs "$1")
+}
+
 # Get the list of output files matching a wildcard.
 # Syntax: test_outputs test-file-wildcard
 test_outputs() {
