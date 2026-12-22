@@ -195,9 +195,15 @@ Options:
       private data specifiers, several MPEG registration ids can be
       simultaneously defined.
 
-  --dot
-      Output the graph of plugins in Graphviz DOT format and exit. Plugin
-      options are not included.
+  --dot[=file-name]
+      Output the graph of plugins in Graphviz DOT format and exit. If the file
+      name is omitted, empty or "-", use the standard output. Plugin options
+      are not included.
+
+  --drawio[=file-name]
+      Output the graph of plugins in draw.io format and exit. If the file name
+      is omitted, empty or "-", use the standard output. Plugin options are not
+      included.
 
   --drop-on-stalled-plugin
       When a plugin is in a stalled state (for instance when waiting to
