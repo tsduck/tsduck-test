@@ -1,0 +1,26 @@
+
+Output of a tsp dispatch point, beginning of a branch
+
+Usage: tsp -B name [options]
+
+Parameter:
+
+  Name of the dispatch point.
+
+Options:
+
+  --deadly
+      Local option. Deadly output: same as --lossy but, when the first packet
+      is dropped, an end of stream is passed to this output branch and no more
+      packet is passed to it. By default, packets are never lost and incoming
+      packets wait until this branch can accept them.
+
+  --help
+      Display this help text.
+
+  --lossy
+      Local option. Lossy output: when this output branch is full, the incoming
+      packets are dropped for this branch but the input and the other outputs
+      of the dispatch point are not blocked. By default, packets are never lost
+      and incoming packets wait until this branch can accept them.
+

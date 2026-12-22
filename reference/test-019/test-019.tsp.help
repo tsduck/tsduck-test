@@ -1,10 +1,21 @@
 
-MPEG transport stream processor using a chain of plugins
+MPEG transport stream processor using a graph of plugins
 
 Usage: tsp [tsp-options] \
-    [-I input-name [input-options]] \
+    [-I input-name [input-options]] ... \
     [-P processor-name [processor-options]] ... \
-    [-O output-name [output-options]]
+    [-O output-name [output-options]] ... \
+    [-B dispatch-name [dispatch-output-options]] ... \
+    [-E dispatch-name [dispatch-input-options]] ...
+
+Each plugin defines its own set of parameters and options. To get help on a
+given plugin, use "tsp [-I|-P|-O] plugin-name --help".
+
+All dispatch points of a given type, -B or -E, have the same set of options. To
+get help on dispatch points, use "tsp [-B|-E] name --help" where `name` is any
+dummy string.
+
+The global options for the tsp command are described below.
 
 Options:
 
@@ -185,7 +196,7 @@ Options:
       simultaneously defined.
 
   --dot
-      Output the top-level plugin chain in Graphviz DOT format and exit. Plugin
+      Output the graph of plugins in Graphviz DOT format and exit. Plugin
       options are not included.
 
   --drop-on-stalled-plugin

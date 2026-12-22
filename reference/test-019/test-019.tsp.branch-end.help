@@ -1,0 +1,64 @@
+
+Input of a tsp dispatch point, end of a branch
+
+Usage: tsp -E name [options]
+
+Parameter:
+
+  Name of the dispatch point.
+
+Options:
+
+  --event-command 'command'
+      Global option. When the dispatch point switches to another input, run
+      this external shell command. The command receives the following
+      parameters: "newinput", the input index before the switch, the input
+      index after the switch, the optional user data string from
+      --event-user-data.
+
+  --event-local-address ip-address
+      Global option. With --event-udp, when the destination is a multicast
+      address, specify the IP address of the outgoing local interface.
+
+  --event-ttl value
+      Global option. With --event-udp, specify the TTL (Time-To-Live) socket
+      option.
+
+  --event-udp ip-address:port
+      Global option. When the dispatch point switches to another input, send a
+      short JSON description over UDP/IP to the specified destination.
+
+  --event-user-data 'string'
+      Global option. A user-defined string which is passed to the
+      --event-command as last parameter and to the --event-udp message as
+      "user-data" JSON value.
+
+  --first
+      Local option. Use this input branch first. By default, the first input
+      branch on the command line is used first.
+
+  --help
+      Display this help text.
+
+  --live
+      Global option. Live input mode: packets from the inactive input branches
+      are dropped. By default, the inactive input branches are blocked, without
+      packet loss.
+
+  --mix
+      Global option. Mix input mode: all packets from all input branches are
+      passed as they arrive. There is no guarantee on the order of packets
+      between distinct input branches.
+
+  --primary
+      Local option. This input branch is the primary one. When packets are
+      present on the primary input branch, the dispatch point always switches
+      back to it. When no packet is received on the primary input branch during
+      the receive timeout, the dispatch point switches to another input branch.
+
+  --receive-timeout milliseconds
+      Global option. When no packet is received from the current input branch
+      within the specified timeout, switch to the next input branch. With
+      --primary, the default is 2,000 ms. Otherwise, there is no timeout by
+      default.
+

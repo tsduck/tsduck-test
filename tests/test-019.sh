@@ -80,6 +80,12 @@ for tname in ${TOOLS[@]}; do
     fi
 done
 
+$(tspath tsp) -B name --help >"$OUTDIR/$SCRIPT.tsp.branch-begin.help" 2>&1
+test_text $SCRIPT.tsp.branch-begin.help
+
+$(tspath tsp) -E name --help >"$OUTDIR/$SCRIPT.tsp.branch-end.help" 2>&1
+test_text $SCRIPT.tsp.branch-end.help
+
 for tname in ${INPUT_PLUGINS[@]}; do
     name=${tname/\/*/}
     file="$SCRIPT.tsp.input.$name.help"
